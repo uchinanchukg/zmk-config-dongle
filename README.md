@@ -1,3 +1,21 @@
+# My Lily58 build (dongle, ZMK Studio)
+
+This is a fork of [MC Technology's zmk-config](https://github.com/mctechnology17) (the original README follows below). It holds the firmware configuration for my wireless Lily58 from PandaKB.
+
+## What I changed and why
+
+- **No OLED screens on the keyboard halves.** I built the board with an OLED on each half, but damaged one while soldering. I removed the screens and fitted a bigger battery.
+- **Dongle.** A dongle acts as the central device, so the two halves use less power. The dongle connects to the computer over Bluetooth or USB.
+- **Bluetooth profiles.** I switch between my work PC and my personal MacBook.
+- **ZMK Studio.** I can change keycodes on the fly, similar to Vial.
+- **Config edits.** I adjusted `lily58.conf` and the dongle overlay (`lily58_dongle_pro_micro.overlay`) for this setup.
+
+## Building
+
+Push a change to this repo and GitHub Actions builds the firmware. Download the `.uf2` files from the Actions run and flash each half and the dongle.
+
+---
+
 # MC Technology's zmk-config for corne - sofle - lily58
 
 [![MC Technology](https://github.com/mctechnology17/mctechnology17/blob/main/src/mctechnology_extendido.GIF)](https://www.youtube.com/channel/UC_mYh5PYPHBJ5YYUj8AIkcw)
