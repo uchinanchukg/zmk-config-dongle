@@ -4,7 +4,7 @@ This is a fork of [MC Technology's zmk-config](https://github.com/mctechnology17
 
 ## What I changed and why
 
-- **No OLED screens on the keyboard halves.** I originally built the board with an OLED on each half, but damaged the screens while soldering. I removed them and fitted a bigger battery.
+- **No OLED screens on the keyboard halves.** I originally built the board with an OLED on each half, but a soldering mishap damaged the OLED. I removed the screens and fitted a bigger battery.
 - **Dongle.** A dongle acts as the central device, so the two halves use less power. The dongle connects to the computer over Bluetooth or USB.
 - **Bluetooth profiles.** I switch between my work PC and my personal MacBook.
 - **ZMK Studio.** I can change keycodes on the fly, similar to Vial.
