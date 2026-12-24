@@ -149,6 +149,19 @@ parse_config:
     '&bt BT_SEL 2': BT 3
     '&bt BT_SEL 3': BT 4
     '&bt BT_SEL 4': BT 5
+    '&mkp MB1': L Click
+    '&mkp MB2': R Click
+    '&mkp MB3': M Click
+    '&enc_scroll_v': Scroll ↕
+    '&enc_scroll_h': Scroll ↔
+    '&mmv MOVE_UP': Mouse ↑
+    '&msc SCRL_UP': Scroll ↑
+    '&mmv MOVE_DOWN': Mouse ↓
+    '&msc SCRL_DOWN': Scroll ↓
+    '&mmv MOVE_LEFT': Mouse ←
+    '&msc SCRL_LEFT': Scroll ←
+    '&mmv MOVE_RIGHT': Mouse →
+    '&msc SCRL_RIGHT': Scroll →
 
     # Display
     'DISPLAY_UP': {t: $$mdi:television-classic$$, h: $$mdi:arrow-up$$, type: tap_dance}

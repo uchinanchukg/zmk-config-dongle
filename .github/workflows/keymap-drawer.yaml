@@ -1,7 +1,3 @@
-#     keymap -c config/config_keymap-drawer.yaml parse -c 12 -z config/corne.keymap > keymap-drawer/corne.yaml
-#     keymap -c config/config_keymap-drawer.yaml draw keymap-drawer/corne.yaml > keymap-drawer/corne.svg
-
-# Example for using the keymap-drawer ZMK user config workflow
 name: Draw ZMK keymaps
 on:
   workflow_dispatch: # can be triggered manually
@@ -13,13 +9,32 @@ on:
 
 jobs:
   draw:
-    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@main
+    runs-on: ubuntu-latest
     permissions:
-      contents: write # allow workflow to commit to the repo
-    with:
-      amend_commit: true
-      keymap_patterns: "config/*.keymap" # path to the keymaps to parse
-      config_path: "config/config_keymap-drawer.yaml" # config file, ignored if not exists
-      output_folder: "keymap-drawer" # path to save produced SVG and keymap YAML files
-      parse_args: "" # map of extra args to pass to `keymap parse`, e.g. "corne:'-l Def Lwr Rse' cradio:''"
-      draw_args: "" # map of extra args to pass to `keymap draw`, e.g. "corne:'-k corne_rotated' cradio:'-k paroxysm'"
+      contents: write # allow workflow to commit the diagrams
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install keymap-drawer
+        run: pip install "keymap-drawer==0.23.0"
+      - name: Draw full keymap and one image per layer
+        run: |
+          set -euo pipefail
+          cfg=config/config_keymap-drawer.yaml
+          out=keymap-drawer
+          mkdir -p "$out/layers"
+          keymap -c "$cfg" parse -z config/lily58.keymap > "$out/lily58.yaml"
+          keymap -c "$cfg" draw "$out/lily58.yaml" > "$out/lily58.svg"
+          python -c "import yaml,sys; print('\n'.join(yaml.safe_load(open(sys.argv[1]))['layers']))" "$out/lily58.yaml" |
+          while IFS= read -r layer; do
+            slug=$(echo "$layer" | tr '[:upper:] ' '[:lower:]_')
+            keymap -c "$cfg" draw "$out/lily58.yaml" -s "$layer" > "$out/layers/$slug.svg"
+          done
+      - name: Commit diagrams
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add keymap-drawer
+          git diff --cached --quiet || { git commit -m "Update keymap diagrams" && git push; }
