@@ -256,9 +256,9 @@ layers:
   - Gui+V
   - Gui+Sft+Z
   - {t: ▽, type: trans}
-  - '&mkp MB1'
-  - '&mmv MOVE_UP'
-  - '&mkp MB2'
+  - L Click
+  - Mouse ↑
+  - R Click
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - $$mdi:apple-keyboard-shift$$
@@ -267,11 +267,11 @@ layers:
   - $$mdi:apple-keyboard-command$$
   - $$mdi:apple-keyboard-shift$$
   - $$mdi:apple-keyboard-control$$
-  - '&mmv MOVE_LEFT'
-  - '&mmv MOVE_LEFT'
-  - '&mmv MOVE_DOWN'
-  - '&mmv MOVE_RIGHT'
-  - '&mmv MOVE_RIGHT'
+  - Mouse ←
+  - Mouse ←
+  - Mouse ↓
+  - Mouse →
+  - Mouse →
   - $$mdi:apple-keyboard-shift$$
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -282,18 +282,18 @@ layers:
   - Gui+↑
   - Gui+↓
   - {t: ▽, type: trans}
-  - '&msc SCRL_LEFT'
-  - '&msc SCRL_DOWN'
-  - '&msc SCRL_UP'
-  - '&msc SCRL_RIGHT'
+  - Scroll ←
+  - Scroll ↓
+  - Scroll ↑
+  - Scroll →
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {type: held}
   - {t: ▽, type: trans}
-  - '&mkp MB1'
-  - '&mkp MB2'
-  - '&mkp MB3'
+  - L Click
+  - R Click
+  - M Click
   - {t: ▽, type: trans}
   MACRO:
   - {t: MAC, h: toggle}
