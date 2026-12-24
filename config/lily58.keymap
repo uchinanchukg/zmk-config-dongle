@@ -23,10 +23,13 @@
 
 &mmv { time-to-max-speed-ms = <220>; };
 
-// Mouse speed modes. Layer 11 (M SLOW) is held for precision, layer 12 (M FAST) is toggled.
-// Both layers are transparent; they only scale cursor movement and scrolling.
+// Mouse speed modes. Layer 11 (M SLOW) is held for precision, layer 12 (M FAST) is held for
+// fast, and layer 13 (FAST LOCK) toggles fast on. A separate toggle layer means releasing the
+// hold key never turns the toggle off. All three layers are transparent; they only scale
+// cursor movement and scrolling.
 #define L_MSLOW 11
 #define L_MFAST 12
+#define L_MFAST_LOCK 13
 
 &mmv_input_listener {
     precision {
@@ -34,7 +37,7 @@
         input-processors = <&zip_xy_scaler 1 3>;
     };
     fast {
-        layers = <L_MFAST>;
+        layers = <L_MFAST L_MFAST_LOCK>;
         input-processors = <&zip_xy_scaler 2 1>;
     };
 };
@@ -45,7 +48,7 @@
         input-processors = <&zip_scroll_scaler 1 2>;
     };
     fast {
-        layers = <L_MFAST>;
+        layers = <L_MFAST L_MFAST_LOCK>;
         input-processors = <&zip_scroll_scaler 2 1>;
     };
 };
@@ -163,7 +166,7 @@
 &to 0      &trans     &trans     &trans     &trans     &trans                                     &trans          &trans          &trans          &trans           &trans           &to 0
 &trans     &kp LG(Z)  &kp LG(X)  &kp LG(C)  &kp LG(V)  &kp LG(LS(Z))                              &trans          &mkp MB1        &mmv MOVE_UP    &mkp MB2         &trans           &trans
 &kp LSHFT  &kp LSHFT  &kp LALT   &kp LGUI   &kp LSHFT  &kp LCTRL                                  &mmv MOVE_LEFT  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &mmv MOVE_RIGHT  &kp LSHFT
-&trans     &trans     &trans     &tog L_MFAST  &mo L_MSLOW  &trans  &kp LG(UP)    &kp LG(DOWN)  &trans          &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP     &msc SCRL_RIGHT  &trans
+&trans     &trans     &tog L_MFAST_LOCK  &mo L_MFAST  &mo L_MSLOW  &trans  &kp LG(UP)    &kp LG(DOWN)  &trans          &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP     &msc SCRL_RIGHT  &trans
                                  &trans     &trans     &trans         &trans        &mkp MB1      &mkp MB2        &mkp MB3        &trans
             >;
 
@@ -256,6 +259,17 @@
 
         mouse_fast_layer {
             display-name = "M FAST";
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        mouse_fast_lock_layer {
+            display-name = "FAST LOCK";
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans

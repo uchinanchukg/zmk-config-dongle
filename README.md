@@ -51,7 +51,7 @@ Hold Space on the WIN layer. Arrows, page keys and Windows editing shortcuts.
 ![W NAV layer](keymap-drawer/layers/w_nav.svg)
 
 ### MOUSE
-Hold Tab. Mouse movement, clicks and scrolling. Hold D for precision speed, tap C to toggle fast speed. The left encoder scrolls up and down, the right encoder left and right.
+Hold Tab. Mouse movement, clicks and scrolling. Hold D for precision speed, hold C for fast speed, tap X to toggle fast speed. The left encoder scrolls up and down, the right encoder left and right.
 
 ![MOUSE layer](keymap-drawer/layers/mouse.svg)
 
@@ -91,9 +91,14 @@ Hold D on the MOUSE layer. Transparent layer that slows the cursor to 1/3 speed 
 ![M SLOW layer](keymap-drawer/layers/m_slow.svg)
 
 ### M FAST
-Tap C on the MOUSE layer to toggle. Transparent layer that doubles cursor and scroll speed until toggled off.
+Hold C on the MOUSE layer. Transparent layer that doubles cursor and scroll speed while held.
 
 ![M FAST layer](keymap-drawer/layers/m_fast.svg)
+
+### FAST LOCK
+Tap X on the MOUSE layer to toggle. Same 2x speed as M FAST, but stays on until you tap X again.
+
+![FAST LOCK layer](keymap-drawer/layers/fast_lock.svg)
 
 ## Credits
 Based on [mctechnology17/zmk-config](https://github.com/mctechnology17/zmk-config). See that repo for its full documentation, including the other keyboards and dongle designs it supports.
