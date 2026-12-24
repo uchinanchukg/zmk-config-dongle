@@ -169,9 +169,9 @@ layers:
   - PAGE UP
   - End
   - PAGE DOWN
-  - ''
-  - ''
-  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {type: held}
   - $$mdi:backspace-outline$$
   - ⏎
@@ -228,9 +228,9 @@ layers:
   - PAGE UP
   - Gui+→
   - PAGE DOWN
-  - ''
-  - ''
-  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {type: held}
   - $$mdi:backspace-outline$$
   - ⏎
